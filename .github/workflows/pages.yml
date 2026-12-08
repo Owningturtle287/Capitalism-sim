@@ -1,0 +1,71 @@
+name: Test and deploy iPhone web app
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate simulation and JavaScript
+        run: |
+          node --check sim.mjs
+          node --check app.mjs
+          node --check sw.js
+          node --test tests/*.test.mjs
+      - name: Prepare static web app
+        run: |
+          mkdir -p dist
+          cp index.html app.mjs sim.mjs sw.js manifest.webmanifest icon.svg dist/
+          python3 - <<'PY'
+          import struct,zlib
+          from pathlib import Path
+          def png(n):
+              def chunk(t,d):
+                  return struct.pack('>I',len(d))+t+d+struct.pack('>I',zlib.crc32(t+d)&0xffffffff)
+              rows=[]
+              for y in range(n):
+                  row=bytearray([0])
+                  for x in range(n):
+                      u,v=x/n,y/n
+                      c=(20,33,30)
+                      if .12<u<.88 and .12<v<.88:
+                          c=(113,144,90)
+                          if abs(u-(.54+.06*__import__('math').sin(v*11)))<.045: c=(77,135,147)
+                          if abs(v-.65)<.018 or abs(u-.33)<.018: c=(214,197,160)
+                          for bx,by in [(.23,.43),(.66,.26),(.66,.68)]:
+                              if abs(u-bx)<.08 and abs(v-by)<.07: c=(237,199,129)
+                              if abs(u-bx)<.085 and by-.09<v<by-.04: c=(132,77,57)
+                      row.extend(c)
+                  rows.append(row)
+              data=b'\x89PNG\r\n\x1a\n'+chunk(b'IHDR',struct.pack('>IIBBBBB',n,n,8,2,0,0,0))+chunk(b'IDAT',zlib.compress(b''.join(rows),9))+chunk(b'IEND',b'')
+              Path(f'dist/icon-{n}.png').write_bytes(data)
+          for n in (192,512): png(n)
+          PY
+          sed -i 's|</head>|<link rel="apple-touch-icon" href="icon-192.png"></head>|' dist/index.html
+          touch dist/.nojekyll
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
