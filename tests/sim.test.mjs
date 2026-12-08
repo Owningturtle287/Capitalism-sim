@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {createWorld} from '../sim.mjs';
+test('365 days conserve currency and nonnegative inventory; markets emerge',()=>{const w=createWorld(1729);for(let i=0;i<365;i++){w.daily();const a=w.audit();assert.equal(a.money,a.issued);assert.ok(a.valid)}assert.ok(w.state.firms.length>0);assert.ok(w.state.transactions.length>0);assert.ok(w.state.people.every(p=>p.iq>=55&&p.iq<=145&&Object.keys(p.traits).length===5))});
+test('same seed and actions reproduce results',()=>{const a=createWorld(42),b=createWorld(42);for(let i=0;i<120;i++){a.daily();b.daily()}assert.deepEqual(a.state,b.state)});
+test('snapshot resumes exactly',()=>{const a=createWorld(72);for(let i=0;i<50;i++)a.daily();const b=createWorld();b.restore(JSON.parse(JSON.stringify(a.state)));a.daily();b.daily();assert.deepEqual(a.state,b.state)});
