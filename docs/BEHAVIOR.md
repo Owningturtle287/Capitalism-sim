@@ -1,0 +1,9 @@
+# Behavioral model and evidence
+
+Every simulated citizen has IQ (synthetic normal-like distribution centered on 100, SD parameter 15, clamped 55–145), continuous Big Five traits, a separate risk preference, learning, health, social needs, skill, wealth and local opportunities. A highest-trait label is an interface convenience, not a validated personality type.
+
+- Cognitive ability changes learning speed and modestly modifies production, with a somewhat larger effect in workshops. It does not directly assign wages or wealth. See Strenze (2007), Intelligence and socioeconomic success, https://doi.org/10.1016/j.intell.2006.09.004 ; contemporary job performance evidence https://pubmed.ncbi.nlm.nih.gov/38059952/ ; education and intelligence https://pmc.ncbi.nlm.nih.gov/articles/PMC6088505/ .
+- Conscientiousness modifies work choices and productivity; openness modifies learning and startup attempts; extraversion changes socializing; agreeableness changes food sharing; neuroticism modifies startup propensity. Separate risk tolerance also modifies founding probability.
+- Big Five performance synthesis https://pubmed.ncbi.nlm.nih.gov/34687041/ ; earnings meta-analysis https://doi.org/10.1111/boer.12437 ; entrepreneurship meta-analysis https://pubmed.ncbi.nlm.nih.gov/16551182/ .
+- All coefficients are deliberately modest, fictional gameplay assumptions rather than fitted causal estimates. Outcomes depend on access to food, tools, capital, local markets, luck and family inheritance. No real demographic group is assigned traits or IQ differences. Individual outcomes overlap substantially. IQ is a simulated score, not a measure of worth.
+- Current model lacks formal schooling institutions, validated personality inheritance, cross-region trade, detailed contracts and calibrated macroeconomics. Those require later work.
