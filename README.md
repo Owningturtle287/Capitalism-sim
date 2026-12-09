@@ -1,30 +1,30 @@
 # Capitalism · Living Worlds
-**Early access 0.1 — a mobile-first autonomous economic sandbox.**
 
-[Open the game (after first successful deployment)](https://owningturtle287.github.io/Capitalism-sim/) · [Actions](https://github.com/Owningturtle287/Capitalism-sim/actions)
+A mobile-friendly economic sandbox that starts with a woman and a man in an unsettled river valley. They arrive with empty hands, no shelter, and no currency.
+
+[Open the game](https://owningturtle287.github.io/Capitalism-sim/) · [Build and deployment runs](https://github.com/Owningturtle287/Capitalism-sim/actions)
 
 ## Play
-The world begins paused, with 48 citizens across three settlements. Press Play, choose a speed, pinch to zoom, drag to pan, and tap a person or building to inspect it. Explore the world layers, local commodity markets, businesses, tax policy and transaction log. Save locally or export a backup from Settings.
 
-## iPhone installation
-1. Repository Settings → Pages → Build and deployment → Source → GitHub Actions.
-2. Actions → Test and deploy iPhone web app → Run workflow on main, if not already running.
-3. When deployment succeeds, open the Pages URL in Safari, choose Share → Add to Home Screen, enable Open as Web App if available, then Add.
+- Press **Play** to start the clock. Use **5×** or **20×** to follow longer changes in the settlement.
+- Follow the founders in **Settlement watch**. They gather food and materials, build a shared shelter, craft tools, and learn to farm. Households grow over the following years. A settlement can issue its first currency after a food surplus supports enough residents.
+- Drag or pinch on the world map, or use the zoom controls. With the map focused, use the arrow keys to pan, **+** and **−** to zoom, and **Home** to reset.
+- Use **People** to see why a citizen chose an activity, **Economy** to track stock and trade, and **Policy** to change the sales tax that funds food relief.
+- Use **Save** for the current browser, or **Settings → Export save** for a backup. The game can open earlier version-one saves. **Settings → New world** starts a two-founder game.
 
-No paid Apple developer account or native signing is required. This is a PWA, not an App Store binary. Offline assets are cached on successful first load; local saves may be lost if Safari storage is cleared.
+## Install on iPhone
 
-## Implementation
-- sim.mjs: seeded, deterministic agent simulation, local markets, wages, inventory, business formation, property, sales tax, relief, inheritance, births and deaths. Money represented as integer cents; ordinary payments conserve currency.
-- app.mjs: Canvas 2D rendering, touch controls, inspectors, overlays, and save management.
-- index.html: mobile-first layout and safe-area insets.
-- docs/BEHAVIOR.md: research-informed IQ and Big Five model; assumptions and limitations.
-- tests/sim.test.mjs: deterministic, accounting and snapshot regression tests.
-- .github/workflows/pages.yml: tests, icon generation, static build and Pages deployment.
+1. Open the Pages URL in Safari.
+2. Tap **Share → Add to Home Screen**. Enable **Open as Web App** if Safari offers it.
+3. Open the game once while online to cache the files for offline play.
+
+The save lives in browser storage, so export a backup before clearing site data.
 
 ## Local development
-Serve the repository with a local HTTP server (for example python3 -m http.server 8000). Run node --test tests/*.test.mjs with Node 22. The deployment workflow generates PNG icons; the offline cache expects those icons in the deployed build.
 
-## Limitations and next milestone
-The initial simulation has four commodities, four firm types, a basic local market, simplified daily activities, and a 600 lifetime-agent cap. Currency is issued at initialization, even before agriculture. Some primary production is simplified rather than fully tile-accounted. Resource transport, formal schools, roads, contracts, industry, banking, stock markets, detailed government and millions of agents are future milestones. Browser/device performance has not yet been benchmarked. Behavioral coefficients are game-design choices informed by research, not validated economic predictions.
+Serve the repository over HTTP with `python3 -m http.server 8000` and run the tests with `node --test tests/*.test.mjs`. The GitHub Actions workflow tests the code and publishes the static files to GitHub Pages when the repository enables Pages deployment from Actions.
 
-Next: physical supply chains, improved job matching, inter-settlement trade, household housing, building construction inputs, and firm solvency/closure.
+- `sim.mjs` manages seeded decisions, the economy, and save migration.
+- `map.mjs` draws the terrain, settlement art, people, and animations.
+- `app.mjs`, `index.html`, and `styles.css` provide the inspectors, interface, and controls.
+- [Behavioral model](docs/BEHAVIOR.md) describes the assumptions behind the simulation.
